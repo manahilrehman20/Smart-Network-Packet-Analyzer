@@ -9,3 +9,4 @@ logs/*.csv
 
 *.log
 .env
+logs/packet_log.csv
