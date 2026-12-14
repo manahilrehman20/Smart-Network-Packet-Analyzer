@@ -1,5 +1,6 @@
 from modules.statistics import stats
 from modules.logger import log_packet
+from modules.detector import ThreatDetector
 
 from scapy.layers.inet import IP, TCP, UDP, ICMP
 
@@ -9,17 +10,21 @@ from colorama import Fore, init
 
 init(autoreset=True)
 
-
+# One detector shared by all packets, so it can remember recent traffic
+detector = ThreatDetector()
 def analyze_packet(packet):
-
-    stats.total_packets += 1
-
-    print(Fore.CYAN + "=" * 60)
-    print(Fore.YELLOW + "Time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
     # Ignore packets that don't have an IP layer
     if IP not in packet:
         return
+
+    stats.total_packets += 1
+
+    # One timestamp used for both the screen and the CSV log
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    print(Fore.CYAN + "=" * 60)
+    print(Fore.YELLOW + "Time:", timestamp)
 
     src_ip = packet[IP].src
     dst_ip = packet[IP].dst
@@ -66,7 +71,7 @@ def analyze_packet(packet):
 
     # Save packet to CSV
     log_packet(
-        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        timestamp,
         src_ip,
         dst_ip,
         protocol,
@@ -74,6 +79,12 @@ def analyze_packet(packet):
         dst_port,
         len(packet)
     )
+
+    # Threat detection: check this packet against the rules
+    for alert in detector.inspect(packet):
+        print(Fore.RED + "!" * 60)
+        print(Fore.RED + alert)
+        print(Fore.RED + "!" * 60)
 
     print(Fore.CYAN + "=" * 60)
 

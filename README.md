@@ -2,7 +2,7 @@
 
 A Python-based network packet analyzer that captures and inspects live network traffic in real time using the Scapy library. The application extracts key packet information, provides live traffic statistics, and stores captured packet details in a CSV log for further analysis.
 
-This project was developed as part of my **CodeAlpha Cybersecurity Internship** to strengthen my understanding of computer networks, packet analysis, and Python-based network security tools.
+This project was developed as part of my learning to strengthen my understanding of computer networks, packet analysis, and Python-based network security tools.
 
 
 ##  Project Overview
@@ -70,7 +70,7 @@ Smart-Network-Packet-Analyzer/
 Clone the repository
 
 ```bash
-git clone https://github.com/your-username/Smart-Network-Packet-Analyzer.git
+git clone https://github.com/manahilrehman20/Smart-Network-Packet-Analyzer.git
 ```
 
 Move into the project folder
@@ -159,13 +159,26 @@ This project helped me strengthen my understanding of:
 
 ---
 
+## Detection Rules
+
+| Rule | Triggers when |
+|---|---|
+| Port scan | One source contacts 15+ different ports within 10 seconds |
+| SYN flood | One source sends 100+ SYN packets within 5 seconds |
+| ICMP flood | One source sends 50+ ICMP packets within 5 seconds |
+
+Alerts are shown in red in the terminal and saved to `logs/alerts.log`.
+
+Thresholds can be changed in `modules/detector.py`.
+
+![Alert screenshot](screenshots/alert.png)
+
 ##  Future Improvements
 
 Some enhancements planned for future versions include:
 
 - Packet filtering by protocol
 - Payload inspection
-- Suspicious traffic detection
 - Network visualization dashboard
 - PCAP file export
 - Machine Learning-based anomaly detection
